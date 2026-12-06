@@ -1,1 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e1b">
+<title>SMART HOTSPOT PRO | لوحة الإدارة</title>
 
+<style>
+:root {
+ --bg:#080e1b;
+ --panel:#101d30;
+ --panel2:#14243a;
+ --gold:#e6bd64;
+ --gold2:#b58a32;
+ --text:#fff;
+ --muted:#9eafc4;
+ --border:#293c55;
+ --green:#38c98b;
+ --red:#ff6868;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Tahoma,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+}
+
+button,input,select{font-family:inherit}
+
+.header{
+ background:#0d192a;
+ border-bottom:1px solid var(--border);
+ padding:17px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.brand{
+ color:var(--gold);
+ font-size:19px;
+ font-weight:bold;
+}
+
+.brand small{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ margin-top:5px;
+ font-weight:normal;
+}
+
+.header-actions{
+ display:flex;
+ gap:8px;
+}
+
+.btn{
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:10px 13px;
+ cursor:pointer;
+ color:var(--text);
+ background:var(--panel2);
+}
+
+.btn.gold{
+ background:var(--gold);
+ color:#101827;
+ border:none;
+ font-weight:bold;
+}
+
+.layout{
+ display:flex;
+ min-height:calc(100vh - 75px);
+}
+
+.sidebar{
+ width:235px;
+ background:#0d192a;
+ border-left:1px solid var(--border);
+ padding:20px 13px;
+ flex-shrink:0;
+}
+
+.sidebar-title{
+ color:var(--muted);
+ font-size:11px;
+ padding:10px;
+}
+
+.nav-btn{
+ width:100%;
+ display:flex;
+ gap:12px;
+ align-items:center;
+ padding:14px 12px;
+ border:0;
+ background:transparent;
+ color:#c5d1df;
+ text-align:right;
+ border-radius:10px;
+ cursor:pointer;
+ margin-bottom:5px;
+ font-size:14px;
+}
+
+.nav-btn.active,.nav-btn:hover{
+ background:rgba(230,189,100,.12);
+ color:var(--gold);
+}
+
+.main{
+ flex:1;
+ min-width:0;
+ padding:25px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.page-heading{
+ margin-bottom:23px;
+}
+
+.page-heading h2{
+ font-size:22px;
+ color:var(--gold);
+ margin-bottom:8px;
+}
+
+.page-heading p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:13px;
+ margin-bottom:25px;
+}
+
+.stat{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:18px;
+}
+
+.stat-icon{
+ font-size:24px;
+ margin-bottom:13px;
+}
+
+.stat-label{
+ font-size:12px;
+ color:var(--muted);
+}
+
+.stat-value{
+ font-size:25px;
+ color:var(--gold);
+ font-weight:bold;
+ margin-top:9px;
+}
+
+.stat-note{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:7px;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:20px;
+}
+
+.panel h3{
+ color:var(--gold);
+ font-size:16px;
+ margin-bottom:17px;
+}
+
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+.quick-btn{
+ background:var(--panel2);
+ color:white;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px 10px;
+ text-align:center;
+ cursor:pointer;
+ line-height:2;
+}
+
+.quick-btn:hover{
+ border-color:var(--gold);
+}
+
+.quick-btn span{
+ display:block;
+ font-size:25px;
+}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+}
+
+.field label{
+ display:block;
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:9px;
+}
+
+.field input,.field select{
+ width:100%;
+ background:#091525;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:13px;
+ outline:none;
+ font-size:14px;
+}
+
+.field input:focus,.field select:focus{
+ border-color:var(--gold);
+}
+
+.primary-btn{
+ background:linear-gradient(110deg,var(--gold),var(--gold2));
+ color:#101827;
+ border:0;
+ border-radius:10px;
+ padding:14px 20px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:18px;
+}
+
+.secondary-btn{
+ background:var(--panel2);
+ color:white;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:11px 15px;
+ cursor:pointer;
+}
+
+.table-wrap{
+ overflow-x:auto;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:570px;
+}
+
+th,td{
+ padding:14px 11px;
+ text-align:center;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+}
+
+th{
+ color:var(--gold);
+ background:#0b1727;
+}
+
+td{color:#d5dfeb}
+
+.badge{
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:20px;
+ background:#38c98b20;
+ color:var(--green);
+}
+
+.badge.pending{
+ background:#e6bd6420;
+ color:var(--gold);
+}
+
+.badge.expired{
+ background:#ff686820;
+ color:var(--red);
+}
+
+.notice{
+ background:#e6bd6412;
+ border:1px solid #e6bd6440;
+ color:#e6bd64;
+ padding:13px;
+ border-radius:10px;
+ font-size:12px;
+ line-height:1.8;
+ margin-bottom:18px;
+}
+
+.empty{
+ color:var(--muted);
+ text-align:center;
+ padding:30px;
+ font-size:13px;
+}
+
+.speed-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:14px;
+ border-bottom:1px solid var(--border);
+}
+
+.speed-row:last-child{border:0}
+
+.speed-row strong{color:var(--gold)}
+
+.speed-row input{
+ width:95px;
+ padding:9px;
+ background:#091525;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:8px;
+ text-align:center;
+}
+
+.report-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+
+.report-box{
+ background:var(--panel2);
+ border-radius:12px;
+ padding:20px;
+}
+
+.report-box p{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.report-box strong{
+ display:block;
+ color:var(--gold);
+ font-size:22px;
+ margin-top:10px;
+}
+
+.toast{
+ position:fixed;
+ bottom:20px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#14243a;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ padding:13px 20px;
+ border-radius:10px;
+ display:none;
+ z-index:50;
+ font-size:13px;
+ max-width:90%;
+ text-align:center;
+}
+
+.footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ padding:20px;
+ border-top:1px solid var(--border);
+}
+
+@media(max-width:850px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .sidebar{width:190px}
+}
+
+@media(max-width:600px){
+ .layout{display:block}
+ .sidebar{
+  width:100%;
+  padding:9px;
+  border-left:0;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  overflow-x:auto;
+  gap:5px;
+ }
+ .sidebar-title{display:none}
+ .nav-btn{
+  min-width:max-content;
+  width:auto;
+  margin:0;
+  padding:12px;
+  font-size:12px;
+ }
+ .main{padding:17px 12px}
+ .header{padding:13px}
+ .brand{font-size:15px}
+ .stats{gap:9px}
+ .stat{padding:13px}
+ .stat-value{font-size:21px}
+ .form-grid{grid-template-columns:1fr}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+ .report-grid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+ <div class="brand">
+  SMART HOTSPOT PRO
+  <small>نظام إدارة شبكات الإنترنت</small>
+ </div>
+
+ <div class="header-actions">
+  <button class="btn" onclick="location.href='index.html'">
+   صفحة الدخول
+  </button>
+  <button class="btn" onclick="showToast('هذه نسخة تجريبية محلية')">
+   👤 المدير
+  </button>
+ </div>
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+ <div class="sidebar-title">القائمة الرئيسية</div>
+
+ <button class="nav-btn active" onclick="openPage('home',this)">
+  📊 الرئيسية
+ </button>
+
+ <button class="nav-btn" onclick="openPage('cards',this)">
+  🎫 إدارة الكروت
+ </button>
+
+ <button class="nav-btn" onclick="openPage('speeds',this)">
+  ⚡ إدارة السرعات
+ </button>
+
+ <button class="nav-btn" onclick="openPage('users',this)">
+  👥 المشتركين
+ </button>
+
+ <button class="nav-btn" onclick="openPage('reports',this)">
+  📈 التقارير المالية
+ </button>
+
+ <button class="nav-btn" onclick="openPage('settings',this)">
+  ⚙️ الإعدادات
+ </button>
+
+</aside>
+
+
+<main class="main">
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+ <div class="page-heading">
+  <h2>لوحة التحكم الرئيسية</h2>
+  <p>مرحباً بك في نظام إدارة شبكتك. إليك ملخص نشاط الشبكة.</p>
+ </div>
+
+ <div class="notice">
+  ● وضع التشغيل: نسخة تجريبية محلية.
+  لم يتم ربط أجهزة الشبكة بعد.
+ </div>
+
+ <div class="stats">
+
+  <div class="stat">
+   <div class="stat-icon">🎫</div>
+   <div class="stat-label">إجمالي الكروت</div>
+   <div class="stat-value" id="totalCards">0</div>
+   <div class="stat-note">جميع الكروت المنشأة</div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">🟢</div>
+   <div class="stat-label">الكروت المتاحة</div>
+   <div class="stat-value" id="availableCards">0</div>
+   <div class="stat-note">غير المستخدمة</div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">👥</div>
+   <div class="stat-label">المشتركين</div>
+   <div class="stat-value" id="usersCount">0</div>
+   <div class="stat-note">بيانات تجريبية للكروت</div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">💰</div>
+   <div class="stat-label">إجمالي المبيعات</div>
+   <div class="stat-value" id="salesTotal">0</div>
+   <div class="stat-note">بالعملة الافتراضية</div>
+  </div>
+
+ </div>
+
+ <div class="panel">
+
+  <h3>الوصول السريع</h3>
+
+  <div class="quick-grid">
+
+   <button class="quick-btn" onclick="openPageById('cards')">
+    <span>🎫</span>
+    إنشاء كروت جديدة
+   </button>
+
+   <button class="quick-btn" onclick="openPageById('speeds')">
+    <span>⚡</span>
+    ضبط السرعات
+   </button>
+
+   <button class="quick-btn" onclick="openPageById('reports')">
+    <span>📊</span>
+    عرض التقارير
+   </button>
+
+  </div>
+
+ </div>
+
+ <div class="panel">
+  <h3>آخر الكروت المنشأة</h3>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>رقم الكرت</th>
+      <th>السرعة</th>
+      <th>المدة</th>
+      <th>الحالة</th>
+     </tr>
+    </thead>
+    <tbody id="recentCards"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+
+<!-- CARDS -->
+
+<section class="page" id="cards">
+
+ <div class="page-heading">
+  <h2>🎫 إدارة كروت الإنترنت</h2>
+  <p>إنشاء مجموعات من بطاقات الاشتراك ومتابعتها وطباعتها.</p>
+ </div>
+
+ <div class="notice">
+  الكروت في هذه النسخة تجريبية ومحفوظة على هذا المتصفح فقط.
+  لا يمكن استخدامها للاتصال الفعلي بالإنترنت حتى ربط النظام بخادم المصادقة.
+ </div>
+
+ <div class="panel">
+
+  <h3>إنشاء مجموعة كروت جديدة</h3>
+
+  <div class="form-grid">
+
+   <div class="field">
+    <label>عدد الكروت</label>
+    <input type="number" id="cardQuantity" min="1" max="500" value="10">
+   </div>
+
+   <div class="field">
+    <label>سرعة الكروت</label>
+    <select id="cardSpeed">
+     <option value="منخفضة">منخفضة</option>
+     <option value="عادية" selected>عادية</option>
+     <option value="متوسطة">متوسطة</option>
+     <option value="عالية">عالية</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>مدة الاشتراك</label>
+    <select id="cardDuration">
+     <option value="3 ساعات">3 ساعات</option>
+     <option value="6 ساعات">6 ساعات</option>
+     <option value="12 ساعة">12 ساعة</option>
+     <option value="24 ساعة" selected>24 ساعة</option>
+     <option value="7 أيام">7 أيام</option>
+     <option value="30 يوماً">30 يوماً</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>سعر الكرت</label>
+    <input type="number" id="cardPrice" min="0" value="500">
+   </div>
+
+  </div>
+
+  <button class="primary-btn" onclick="generateCards()">
+   + إنشاء الكروت
+  </button>
+
+ </div>
+
+ <div class="panel">
+
+  <h3>قائمة الكروت</h3>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+
+   <input type="text" id="searchCard"
+    placeholder="ابحث عن رقم الكرت..."
+    oninput="renderCards()"
+    style="flex:1;min-width:150px;padding:11px;background:#091525;color:white;border:1px solid var(--border);border-radius:9px">
+
+   <button class="secondary-btn" onclick="printCards()">
+    🖨️ طباعة
+   </button>
+
+   <button class="secondary-btn" onclick="exportCSV()">
+    📥 تصدير CSV
+   </button>
+
+  </div>
+
+  <div class="table-wrap">
+
+   <table>
+    <thead>
+     <tr>
+      <th>رقم الكرت</th>
+      <th>كلمة المرور</th>
+      <th>السرعة</th>
+      <th>المدة</th>
+      <th>السعر</th>
+      <th>الحالة</th>
+     </tr>
+    </thead>
+    <tbody id="cardsTable"></tbody>
+   </table>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- SPEEDS -->
+
+<section class="page" id="speeds">
+
+ <div class="page-heading">
+  <h2>⚡ إدارة السرعات</h2>
+  <p>حدد السرعة المخصصة لكل فئة من فئات الاشتراك.</p>
+ </div>
+
+ <div class="notice">
+  هذه القيم إعدادات تجريبية. ستُطبق فعلياً على المشتركين بعد ربط النظام بأجهزة الشبكة.
+ </div>
+
+ <div class="panel">
+
+  <h3>إعداد حدود السرعة</h3>
+
+  <div class="speed-row">
+   <strong>🐢 منخفضة</strong>
+   <input id="lowSpeed" type="number" value="1" min="0.1" step="0.1">
+   <span>Mbps</span>
+  </div>
+
+  <div class="speed-row">
+   <strong>عادية</strong>
+   <input id="normalSpeed" type="number" value="2" min="0.1" step="0.1">
+   <span>Mbps</span>
+  </div>
+
+  <div class="speed-row">
+   <strong>متوسطة</strong>
+   <input id="mediumSpeed" type="number" value="4" min="0.1" step="0.1">
+   <span>Mbps</span>
+  </div>
+
+  <div class="speed-row">
+   <strong>🚀 عالية</strong>
+   <input id="highSpeed" type="number" value="8" min="0.1" step="0.1">
+   <span>Mbps</span>
+  </div>
+
+  <button class="primary-btn" onclick="saveSpeeds()">
+   حفظ السرعات
+  </button>
+
+ </div>
+
+</section>
+
+
+<!-- USERS -->
+
+<section class="page" id="users">
+
+ <div class="page-heading">
+  <h2>👥 إدارة المشتركين</h2>
+  <p>عرض بيانات الكروت وحالات الاشتراك.</p>
+ </div>
+
+ <div class="panel">
+
+  <h3>قائمة المشتركين التجريبية</h3>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>رقم الكرت</th>
+      <th>السرعة</th>
+      <th>المدة</th>
+      <th>الحالة</th>
+     </tr>
+    </thead>
+    <tbody id="usersTable"></tbody>
+   </table>
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- REPORTS -->
+
+<section class="page" id="reports">
+
+ <div class="page-heading">
+  <h2>📈 التقارير المالية</h2>
+  <p>ملخص مبيعات الكروت المنشأة في النظام.</p>
+ </div>
+
+ <div class="report-grid">
+
+  <div class="report-box">
+   <p>إجمالي قيمة الكروت المنشأة</p>
+   <strong id="reportTotal">0</strong>
+  </div>
+
+  <div class="report-box">
+   <p>عدد الكروت المنشأة</p>
+   <strong id="reportCount">0</strong>
+  </div>
+
+  <div class="report-box">
+   <p>الكروت المتاحة</p>
+   <strong id="reportAvailable">0</strong>
+  </div>
+
+  <div class="report-box">
+   <p>الكروت المباعة فعلياً</p>
+   <strong id="reportSold">0</strong>
+  </div>
+
+ </div>
+
+ <div class="notice" style="margin-top:18px">
+  قيمة الكروت المنشأة تمثل قيمة افتراضية محسوبة من الأسعار المدخلة.
+  لا تمثل إيرادات محصلة فعلياً.
+ </div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+ <div class="page-heading">
+  <h2>⚙️ إعدادات الشبكة</h2>
+  <p>إعدادات تعريفية خاصة بصاحب الشبكة.</p>
+ </div>
+
+ <div class="panel">
+
+  <h3>بيانات الشبكة</h3>
+
+  <div class="form-grid">
+
+   <div class="field">
+    <label>اسم الشبكة</label>
+    <input id="networkName" type="text" placeholder="اسم الشبكة">
+   </div>
+
+   <div class="field">
+    <label>رقم خدمة العملاء</label>
+    <input id="networkPhone" type="text" placeholder="رقم الهاتف">
+   </div>
+
+  </div>
+
+  <button class="primary-btn" onclick="saveNetwork()">
+   حفظ البيانات
+  </button>
+
+ </div>
+
+</section>
+
+</main>
+</div>
+
+<footer class="footer">
+SMART HOTSPOT PRO — نظام إدارة شبكات الإنترنت
+<br>
+© 2026
+</footer>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+const STORAGE_KEY="smartHotspotCards";
+
+let cards=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+
+function saveCards(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(cards));
+}
+
+function showToast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;
+ t.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display="none",3000);
+}
+
+function openPage(id,button){
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+
+ document.querySelectorAll(".nav-btn").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ if(button) button.classList.add("active");
+
+ refreshDashboard();
+
+}
+
+function openPageById(id){
+
+ const button=[...document.querySelectorAll(".nav-btn")]
+ .find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));
+
+ openPage(id,button);
+
+}
+
+function randomCode(length){
+
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+ let result="";
+
+ for(let i=0;i<length;i++){
+  result+=chars[Math.floor(Math.random()*chars.length)];
+ }
+
+ return result;
+
+}
+
+function generateCards(){
+
+ const quantity=Number(document.getElementById("cardQuantity").value);
+
+ const speed=document.getElementById("cardSpeed").value;
+
+ const duration=document.getElementById("cardDuration").value;
+
+ const price=Number(document.getElementById("cardPrice").value);
+
+ if(!Number.isInteger(quantity)||quantity<1||quantity>500){
+  showToast("أدخل عدداً صحيحاً من 1 إلى 500");
+  return;
+ }
+
+ if(price<0||!Number.isFinite(price)){
+  showToast("تحقق من سعر الكرت");
+  return;
+ }
+
+ const existing=new Set(cards.map(c=>c.code));
+
+ let created=0;
+
+ while(created<quantity){
+
+  const code=randomCode(10);
+
+  if(existing.has(code)) continue;
+
+  existing.add(code);
+
+  cards.unshift({
+   code:code,
+   password:randomCode(6),
+   speed:speed,
+   duration:duration,
+   price:price,
+   status:"متاح",
+   created:new Date().toLocaleDateString("ar")
+  });
+
+  created++;
+
+ }
+
+ saveCards();
+
+ renderCards();
+
+ refreshDashboard();
+
+ showToast("تم إنشاء "+quantity+" كرت تجريبي بنجاح");
+
+}
+
+function renderCards(){
+
+ const search=(document.getElementById("searchCard")?.value||"").trim().toUpperCase();
+
+ const filtered=cards.filter(c=>c.code.includes(search));
+
+ const tbody=document.getElementById("cardsTable");
+
+ tbody.innerHTML="";
+
+ if(filtered.length===0){
+  tbody.innerHTML='<tr><td colspan="6" class="empty">لا توجد كروت لعرضها</td></tr>';
+  return;
+ }
+
+ filtered.forEach(c=>{
+
+  const tr=document.createElement("tr");
+
+  const values=[
+   c.code,
+   c.password,
+   c.speed,
+   c.duration,
+   c.price,
+   c.status
+  ];
+
+  values.forEach((value,index)=>{
+
+   const td=document.createElement("td");
+
+   if(index===5){
+
+    const badge=document.createElement("span");
+
+    badge.className="badge";
+
+    badge.textContent=value;
+
+    td.appendChild(badge);
+
+   }else{
+
+    td.textContent=value;
+
+   }
+
+   tr.appendChild(td);
+
+  });
+
+  tbody.appendChild(tr);
+
+ });
+
+}
+
+function renderRecent(){
+
+ const tbody=document.getElementById("recentCards");
+
+ tbody.innerHTML="";
+
+ const recent=cards.slice(0,5);
+
+ if(!recent.length){
+  tbody.innerHTML='<tr><td colspan="4" class="empty">لم يتم إنشاء كروت بعد</td></tr>';
+  return;
+ }
+
+ recent.forEach(c=>{
+
+  const tr=document.createElement("tr");
+
+  [c.code,c.speed,c.duration,c.status].forEach(v=>{
+
+   const td=document.createElement("td");
+
+   td.textContent=v;
+
+   tr.appendChild(td);
+
+  });
+
+  tbody.appendChild(tr);
+
+ });
+
+}
+
+function renderUsers(){
+
+ const tbody=document.getElementById("usersTable");
+
+ tbody.innerHTML="";
+
+ if(!cards.length){
+  tbody.innerHTML='<tr><td colspan="4" class="empty">لا توجد بيانات مشتركين</td></tr>';
+  return;
+ }
+
+ cards.forEach(c=>{
+
+  const tr=document.createElement("tr");
+
+  [c.code,c.speed,c.duration,c.status].forEach(v=>{
+
+   const td=document.createElement("td");
+
+   td.textContent=v;
+
+   tr.appendChild(td);
+
+  });
+
+  tbody.appendChild(tr);
+
+ });
+
+}
+
+function refreshDashboard(){
+
+ const total=cards.length;
+
+ const available=cards.filter(c=>c.status==="متاح").length;
+
+ const sold=cards.filter(c=>c.status==="مباع").length;
+
+ const amount=cards.reduce((sum,c)=>sum+c.price,0);
+
+ document.getElementById("totalCards").textContent=total;
+
+ document.getElementById("availableCards").textContent=available;
+
+ document.getElementById("usersCount").textContent=sold;
+
+ document.getElementById("salesTotal").textContent=amount.toLocaleString("en");
+
+ document.getElementById("reportTotal").textContent=amount.toLocaleString("en");
+
+ document.getElementById("reportCount").textContent=total;
+
+ document.getElementById("reportAvailable").textContent=available;
+
+ document.getElementById("reportSold").textContent=sold;
+
+ renderRecent();
+
+ renderUsers();
+
+}
+
+function saveSpeeds(){
+
+ const values=["lowSpeed","normalSpeed","mediumSpeed","highSpeed"];
+
+ const data={};
+
+ for(const id of values){
+
+  const value=Number(document.getElementById(id).value);
+
+  if(!Number.isFinite(value)||value<=0){
+   showToast("يجب إدخال سرعات أكبر من صفر");
+   return;
+  }
+
+  data[id]=value;
+
+ }
+
+ localStorage.setItem("smartHotspotSpeeds",JSON.stringify(data));
+
+ showToast("تم حفظ إعدادات السرعات التجريبية");
+
+}
+
+function saveNetwork(){
+
+ const name=document.getElementById("networkName").value.trim();
+
+ const phone=document.getElementById("networkPhone").value.trim();
+
+ if(!name){
+  showToast("يرجى كتابة اسم الشبكة");
+  return;
+ }
+
+ localStorage.setItem("smartHotspotNetwork",JSON.stringify({name,phone}));
+
+ showToast("تم حفظ بيانات الشبكة");
+
+}
+
+function loadNetwork(){
+
+ const data=JSON.parse(localStorage.getItem("smartHotspotNetwork")||"null");
+
+ if(data){
+
+  document.getElementById("networkName").value=data.name||"";
+
+  document.getElementById("networkPhone").value=data.phone||"";
+
+ }
+
+}
+
+function printCards(){
+
+ if(!cards.length){
+  showToast("لا توجد كروت للطباعة");
+  return;
+ }
+
+ const win=window.open("","_blank");
+
+ if(!win){
+  showToast("اسمح بفتح النوافذ المنبثقة للطباعة");
+  return;
+ }
+
+ const rows=cards.map(c=>`
+ <div class="ticket">
+  <h3>SMART HOTSPOT</h3>
+  <p>رقم الكرت</p>
+  <strong>${c.code}</strong>
+  <p>كلمة المرور</p>
+  <strong>${c.password}</strong>
+  <p>${c.speed} | ${c.duration}</p>
+ </div>
+ `).join("");
+
+ win.document.write(`
+ <!DOCTYPE html>
+ <html lang="ar" dir="rtl">
+ <head>
+ <meta charset="UTF-8">
+ <title>طباعة الكروت</title>
+ <style>
+ body{font-family:Arial;padding:15px}
+ .tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ .ticket{border:2px dashed #987027;padding:15px;text-align:center;break-inside:avoid}
+ h3{color:#987027}
+ strong{display:block;font-size:18px;margin:8px}
+ p{font-size:12px;margin:5px}
+ @media print{.tickets{grid-template-columns:repeat(3,1fr)}}
+ </style>
+ </head>
+ <body>
+ <div class="tickets">${rows}</div>
+ <script>window.onload=()=>window.print();<\/script>
+ </body>
+ </html>
+ `);
+
+ win.document.close();
+
+}
+
+function exportCSV(){
+
+ if(!cards.length){
+  showToast("لا توجد بيانات للتصدير");
+  return;
+ }
+
+ const header=["رقم الكرت","كلمة المرور","السرعة","المدة","السعر","الحالة"];
+
+ const rows=cards.map(c=>[
+  c.code,c.password,c.speed,c.duration,c.price,c.status
+ ]);
+
+ const csv="\uFEFF"+[header,...rows]
+ .map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(","))
+ .join("\n");
+
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+
+ const url=URL.createObjectURL(blob);
+
+ const a=document.createElement("a");
+
+ a.href=url;
+
+ a.download="smart-hotspot-cards.csv";
+
+ a.click();
+
+ URL.revokeObjectURL(url);
+
+ showToast("تم تجهيز ملف الكروت");
+
+}
+
+function loadSpeeds(){
+
+ const data=JSON.parse(localStorage.getItem("smartHotspotSpeeds")||"null");
+
+ if(!data)return;
+
+ Object.keys(data).forEach(id=>{
+
+  const input=document.getElementById(id);
+
+  if(input)input.value=data[id];
+
+ });
+
+}
+
+document.getElementById("searchCard").addEventListener("input",renderCards);
+
+loadNetwork();
+
+loadSpeeds();
+
+renderCards();
+
+refreshDashboard();
+
+</script>
+
+</body>
+</html>
