@@ -450,8 +450,15 @@ margin-top:4px
 <input type="number" id="genCount" min="1" max="500" value="10">
 </div>
 <div class="field">
-<label for="genPrefix">بادئة الكرت (اختياري)</label>
-<input type="text" id="genPrefix" placeholder="مثال: NF-">
+<label for="genDigits">طول رقم الكرت</label>
+<select id="genDigits">
+<option value="8">8 أرقام</option>
+<option value="9" selected>9 أرقام</option>
+</select>
+</div>
+<div class="field">
+<label for="genPrefix">بادئة رقمية (اختياري)</label>
+<input type="text" id="genPrefix" placeholder="أرقام فقط مثل: 77">
 </div>
 <div class="field">
 <label for="genPrice">سعر الكرت</label>
@@ -473,10 +480,11 @@ margin-top:4px
 <option value="لعبة ببجي">لعبة ببجي</option>
 </select>
 </div>
+</div>
+
 <div class="field">
 <label for="manualCode">أو أدخل كرتاً يدوياً</label>
 <input type="text" id="manualCode" placeholder="رقم كرت محدد">
-</div>
 </div>
 
 <div class="row-actions">
@@ -804,11 +812,11 @@ function resetNetworkDefaults() {
   showAlert("تمت استعادة الإعدادات الافتراضية", "info");
 }
 
-function randomCode(len = 6) {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function randomDigits(len = 9) {
+  const digits = "0123456789";
   let out = "";
   for (let i = 0; i < len; i++) {
-    out += chars.charAt(Math.floor(Math.random() * chars.length));
+    out += digits.charAt(Math.floor(Math.random() * digits.length));
   }
   return out;
 }
@@ -847,25 +855,28 @@ async function persistNewCards(newCards) {
 async function generateCardsBatch() {
   clearAlert();
   const count = Math.min(500, Math.max(1, parseInt($("genCount").value, 10) || 1));
-  const prefix = ($("genPrefix").value || "").trim().toUpperCase();
+  const digitLen = parseInt($("genDigits").value, 10) === 8 ? 8 : 9;
+  const rawPrefix = ($("genPrefix").value || "").trim().replace(/\D/g, "");
+  const prefix = rawPrefix.slice(0, digitLen - 2);
+  const bodyLen = Math.max(2, digitLen - prefix.length);
   const price = Math.max(0, parseFloat($("genPrice").value) || 0);
   const duration = ($("genDuration").value || "").trim() || "24 ساعة";
   const speed = $("genSpeed").value || "عادية";
 
   const generated = [];
-  const usedSet = new Set(cardsList.map(c => String(c.code).toUpperCase()));
+  const usedSet = new Set(cardsList.map(c => String(c.code).trim()));
 
   for (let i = 0; i < count; i++) {
     let code = "";
     let guard = 0;
     do {
-      code = prefix + randomCode(6);
+      code = prefix + randomDigits(bodyLen);
       guard++;
-    } while (usedSet.has(code) && guard < 100);
+    } while (usedSet.has(code) && guard < 300);
     usedSet.add(code);
     generated.push({
       code,
-      password: randomCode(6),
+      password: randomDigits(6),
       speed,
       duration,
       price,
@@ -875,7 +886,7 @@ async function generateCardsBatch() {
 
   try {
     await persistNewCards(generated);
-    showAlert(`تم توليد ${generated.length} كرتاً بنجاح`, "success");
+    showAlert(`تم توليد ${generated.length} كرتاً رقمياً (${digitLen} أرقام) بنجاح`, "success");
   } catch (err) {
     showAlert("حدث خطأ أثناء توليد الكروت: " + (err.message || err), "error");
   }
@@ -883,7 +894,7 @@ async function generateCardsBatch() {
 
 async function addSingleCard() {
   clearAlert();
-  const code = ($("manualCode").value || "").trim().toUpperCase();
+  const code = ($("manualCode").value || "").trim();
   if (!code) {
     showAlert("أدخل رقم الكرت اليدوي أولاً", "error");
     return;
@@ -895,7 +906,7 @@ async function addSingleCard() {
   try {
     await persistNewCards([{
       code,
-      password: randomCode(6),
+      password: randomDigits(6),
       speed,
       duration,
       price,
