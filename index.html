@@ -1261,7 +1261,16 @@ block:"nearest"
 }
 }
 
+function formatWelcomeTitle(name,lang){
+const cleanName=(name||defaults.name).trim();
+return lang==="en"
+?`${cleanName} welcomes you`
+:`${cleanName} ترحب بكم`;
+}
+
 function applySettings(s){
+const activeName=(s&&s.name?s.name:defaults.name).trim();
+
 document.documentElement.style.setProperty("--bg",s.bg);
 document.documentElement.style.setProperty("--panel",s.card);
 document.documentElement.style.setProperty("--panel2",s.card);
@@ -1269,7 +1278,8 @@ document.documentElement.style.setProperty("--gold",s.primary);
 document.documentElement.style.setProperty("--gold2",s.primary);
 document.documentElement.style.setProperty("--text",s.text);
 
-$("networkName").textContent=s.name;
+$("networkName").textContent=activeName;
+$("welcomeTitle").textContent=formatWelcomeTitle(activeName,currentLanguage);
 $("networkSubtitle").textContent=s.subtitle;
 $("heroStatus").textContent=s.message;
 
@@ -1576,8 +1586,10 @@ document.documentElement.dir=en?"ltr":"rtl";
 
 $("langButton").textContent=en?"العربية":"English";
 
-$("welcomeTitle").textContent=
-en?"Welcome to our Network":"شبكة النور ترحب بكم";
+$("welcomeTitle").textContent=formatWelcomeTitle(
+$("networkName").textContent,
+currentLanguage
+);
 
 $("welcomeDescription").textContent=
 en
